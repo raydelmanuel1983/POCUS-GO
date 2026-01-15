@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>POCUS GO – Curso</title>
+  <meta name="description" content="POCUS GO: programa, cronograma, evaluación, recursos e inscripción." />
+  <style>
+    :root{
+      --bg:#0b1220; --card:#111b2e; --muted:#a7b2c8; --text:#e9eefb;
+      --accent:#4ea1ff; --accent2:#22c55e; --line:rgba(255,255,255,.08);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% 0%, rgba(78,161,255,.18), transparent 60%),
+                  radial-gradient(1200px 600px at 80% 10%, rgba(34,197,94,.12), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+    a{color:inherit}
+    .wrap{max-width:1100px; margin:0 auto; padding:24px}
+    header{
+      position:sticky; top:0; backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.65); border-bottom:1px solid var(--line);
+      z-index:10;
+    }
+    nav{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 24px}
+    .brand{display:flex; gap:10px; align-items:center; font-weight:700; letter-spacing:.2px}
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), rgba(34,197,94,.85));
+      box-shadow: var(--shadow);
+    }
+    .links{display:flex; gap:14px; flex-wrap:wrap}
+    .links a{
+      text-decoration:none; color:var(--muted); font-weight:600; font-size:14px;
+      padding:8px 10px; border-radius:12px;
+    }
+    .links a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    .btn{
+      display:inline-flex; gap:10px; align-items:center; justify-content:center;
+      background: linear-gradient(135deg, var(--accent), #3b82f6);
+      color:#07101f; font-weight:800; border:none; border-radius:14px;
+      padding:12px 14px; text-decoration:none; box-shadow: var(--shadow);
+    }
+    .btn.secondary{
+      background: rgba(255,255,255,.08); color:var(--text); font-weight:700;
+      border:1px solid var(--line); box-shadow:none;
+    }
+    .hero{
+      display:grid; grid-template-columns: 1.1fr .9fr; gap:18px;
+      padding:30px 0 10px;
+    }
+    .card{
+      background: rgba(17,27,46,.72);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero .left{padding:26px}
+    .hero h1{margin:0 0 10px; font-size:40px; line-height:1.05}
+    .hero p{margin:0 0 16px; color:var(--muted); font-size:16px}
+    .pillrow{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 18px}
+    .pill{
+      font-size:13px; color:var(--muted);
+      border:1px solid var(--line); padding:7px 10px; border-radius:999px;
+      background: rgba(255,255,255,.04);
+    }
+    .cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:8px}
+    .hero .right{padding:18px; display:grid; gap:10px}
+    .stat{padding:16px}
+    .stat .k{color:var(--muted); font-weight:700; font-size:13px}
+    .stat .v{font-size:20px; font-weight:900; margin-top:4px}
+    section{padding:18px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:10px;
+      margin:10px 0 14px;
+    }
+    h2{margin:0; font-size:22px}
+    .hint{color:var(--muted); font-size:13px}
+    .grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:12px}
+    .module{padding:16px}
+    .module h3{margin:0 0 6px; font-size:16px}
+    .meta{color:var(--muted); font-size:13px}
+    .row{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+    .tag{font-size:12px; padding:6px 10px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
+    .two{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    .content{padding:18px}
+    ul{margin:10px 0 0 18px; color:var(--muted)}
+    .footer{
+      margin-top:18px; padding:16px; color:var(--muted); font-size:13px;
+      border-top:1px solid var(--line);
+    }
+    .notice{
+      padding:14px; border-radius:14px; border:1px dashed rgba(78,161,255,.35);
+      background: rgba(78,161,255,.07); color:var(--muted)
+    }
+    .small{font-size:12px}
+    @media (max-width: 920px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .two{grid-template-columns:1fr}
+      .hero h1{font-size:32px}
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <nav>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>POCUS GO</div>
+    </div>
+    <div class="links">
+      <a href="#programa">Programa</a>
+      <a href="#evaluacion">Evaluación</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#docentes">Docentes</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a class="btn" href="#contacto">Inscripción</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="card left">
+      <h1>Curso POCUS GO</h1>
+      <p>
+        Plataforma oficial para socializar programa, cronograma, criterios de evaluación,
+        recursos académicos y vías de inscripción del curso.
+      </p>
+
+      <div class="pillrow">
+        <div class="pill">Enfoque: Obstetricia crítica & emergencias</div>
+        <div class="pill">Modalidad: teórico–práctica</div>
+        <div class="pill">Evaluación: teórico + OSCE</div>
+        <div class="pill">Certificación</div>
+      </div>
+
+      <div class="cta">
+        <!-- Cambia el href al link de tu Google Form -->
+        <a class="btn" href="https://forms.gle/" target="_blank" rel="noopener">Inscribirme (Google Form)</a>
+        <!-- Cambia al link de tu WhatsApp o correo -->
+        <a class="btn secondary" href="mailto:tu-correo@dominio.com">Escríbeme</a>
+      </div>
+
+      <div style="margin-top:14px" class="notice small">
+        Consejo: publica el cronograma y materiales aquí (PDF/Drive) y usa el formulario para inscripción.
+        Si quieres, puedo ayudarte a integrarlo con Google Sheets para control de matrícula.
+      </div>
+    </div>
+
+    <div class="card right">
+      <div class="card stat">
+        <div class="k">Periodo</div>
+        <div class="v">15 feb 2026 – 15 jun 2026</div>
+      </div>
+      <div class="card stat">
+        <div class="k">Módulos</div>
+        <div class="v">7 módulos + finales</div>
+      </div>
+      <div class="card stat">
+        <div class="k">Sedes / Aliados</div>
+        <div class="v">UTE • HGONA</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRAMA -->
+  <section id="programa">
+    <div class="section-title">
+      <h2>Programa (Módulos)</h2>
+      <div class="hint">Fechas de examen incluidas</div>
+    </div>
+
+    <div class="grid">
+      <div class="card module">
+        <h3>M1 – Fundamentos de POCUS</h3>
+        <div class="meta">20 h • Examen: 28-02-2026</div>
+        <div class="row">
+          <span class="tag">Principios físicos</span><span class="tag">Artefactos</span><span class="tag">ALARA</span>
+        </div>
+      </div>
+
+      <div class="card module">
+        <h3>M2 – Obstetricia Temprana</h3>
+        <div class="meta">40 h • Examen: 21-03-2026</div>
+        <div class="row">
+          <span class="tag">Viabilidad</span><span class="tag">Ectópico</span><span class="tag">Sangrado 1T</span>
+        </div>
+      </div>
+
+      <div class="card module">
+        <h3>M3 – Obstetricia Avanzada</h3>
+        <div class="meta">40 h • Examen: 11-04-2026</div>
+        <div class="row">
+          <span class="tag">Biometría</span><span class="tag">Doppler</span><span class="tag">Patología obstétrica</span>
+        </div>
+      </div>
+
+      <div class="card module">
+        <h3>M4 – Emergencias Maternas</h3>
+        <div class="meta">50 h • Intermedio: 25-04-2026 • Final: 09-05-2026</div>
+        <div class="row">
+          <span class="tag">Shock</span><span class="tag">Sepsis</span><span class="tag">Hemorragia</span>
+        </div>
+      </div>
+
+      <div class="card module">
+        <h3>M5 – POCUS en Ginecología</h3>
+        <div class="meta">20 h • Examen: 16-05-2026</div>
+        <div class="row">
+          <span class="tag">Dolor pélvico</span><span class="tag">Masa anexial</span><span class="tag">Urgencias</span>
+        </div>
+      </div>
+
+      <div class="card module">
+        <h3>M6 – Integración Clínica y Simulación</h3>
+        <div class="meta">20 h • Examen: 30-05-2026</div>
+        <div class="row">
+          <span class="tag">Casos</span><span class="tag">Simulación</span><span class="tag">Razonamiento</span>
+        </div>
+      </div>
+
+      <div class="card module">
+        <h3>M7 – Investigación, Ética y Liderazgo</h3>
+        <div class="meta">10 h • Examen: 06-06-2026</div>
+        <div class="row">
+          <span class="tag">Ética</span><span class="tag">Metodología</span><span class="tag">Liderazgo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVALUACION -->
+  <section id="evaluacion">
+    <div class="section-title">
+      <h2>Evaluación y certificación</h2>
+      <div class="hint">Define aquí tus reglas oficiales</div>
+    </div>
+
+    <div class="two">
+      <div class="card content">
+        <h3 style="margin:0 0 8px">Evaluación</h3>
+        <ul>
+          <li>Evaluaciones por módulo (teórico–prácticas).</li>
+          <li>Examen teórico final: <b>09-06-2026</b>.</li>
+          <li>OSCE final: <b>10-06-2026</b>.</li>
+          <li>Recomendado: rúbrica única + criterios de aprobación por módulo.</li>
+        </ul>
+      </div>
+
+      <div class="card content">
+        <h3 style="margin:0 0 8px">Certificación</h3>
+        <ul>
+          <li>Asistencia mínima (ej. 80–90%).</li>
+          <li>Aprobación de módulos obligatorios.</li>
+          <li>Aprobación de teórico + OSCE.</li>
+          <li>Entrega de requisitos administrativos (14–15 jun 2026).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECURSOS -->
+  <section id="recursos">
+    <div class="section-title">
+      <h2>Recursos</h2>
+      <div class="hint">Documentos, rúbricas, bibliografía</div>
+    </div>
+
+    <div class="two">
+      <div class="card content">
+        <h3 style="margin:0 0 8px">Descargables</h3>
+        <ul>
+          <li><a href="#">Cronograma (PDF)</a></li>
+          <li><a href="#">Reglamento del curso (PDF)</a></li>
+          <li><a href="#">Rúbrica OSCE (PDF)</a></li>
+          <li><a href="#">Bibliografía por módulo</a></li>
+        </ul>
+        <div class="hint small">*Aquí pones enlaces a Google Drive/Dropbox/OneDrive.</div>
+      </div>
+
+      <div class="card content">
+        <h3 style="margin:0 0 8px">Material por módulo</h3>
+        <ul>
+          <li>Presentaciones</li>
+          <li>Guías rápidas (checklists)</li>
+          <li>Casos clínicos para simulación</li>
+          <li>Videos recomendados</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCENTES -->
+  <section id="docentes">
+    <div class="section-title">
+      <h2>Equipo docente</h2>
+      <div class="hint">Añade perfiles cortos</div>
+    </div>
+
+    <div class="grid">
+      <div class="card content">
+        <b>Coordinación</b>
+        <div class="hint">Dr. Raydel Manuel Rodríguez García</div>
+        <div class="hint small">Medicina Intensiva y Emergencia • UCI Obstétrica</div>
+      </div>
+      <div class="card content">
+        <b>Docente 1</b>
+        <div class="hint">Nombre • Especialidad</div>
+        <div class="hint small">Áreas: …</div>
+      </div>
+      <div class="card content">
+        <b>Docente 2</b>
+        <div class="hint">Nombre • Especialidad</div>
+        <div class="hint small">Áreas: …</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="section-title">
+      <h2>Inscripción y contacto</h2>
+      <div class="hint">Formulario + canales oficiales</div>
+    </div>
+
+    <div class="two">
+      <div class="card content">
+        <h3 style="margin:0 0 8px">Inscripción</h3>
+        <p style="margin:0; color:var(--muted)">
+          Enlace al formulario oficial de inscripción:
+          <br />
+          <a class="btn" style="margin-top:10px" href="https://forms.gle/" target="_blank" rel="noopener">
+            Abrir Google Form
+          </a>
+        </p>
+      </div>
+
+      <div class="card content">
+        <h3 style="margin:0 0 8px">Contacto</h3>
+        <ul>
+          <li>Email: <a href="mailto:tu-correo@dominio.com">tu-correo@dominio.com</a></li>
+          <li>WhatsApp: <a href="https://wa.me/593" target="_blank" rel="noopener">+593 …</a></li>
+          <li>Redes (opcional): Instagram / X / YouTube</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    © <span id="year"></span> POCUS GO • Sitio informativo del curso. <span class="small">Actualiza enlaces y datos institucionales antes de publicar.</span>
+  </div>
+</main>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
